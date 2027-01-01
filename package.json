@@ -1,24 +1,23 @@
 {
   "name": "bloom-portfolio-management",
-  "version": "0.1.0",
-  "description": "Bloom Portfolio Management",
-  "main": "index.js",
-  "type": "commonjs",
+  "version": "2.0.0",
+  "description": "Track Indian shares from your trades: value, yearly return, capital gains tax and trading charges.",
+  "type": "module",
+  "private": true,
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "scripts": {
-    "test": "node --test index.test.js",
-    "example": "node cli.js example.json"
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "example": "node cli.js src/sample.json"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Samapth-003/bloom-infrastructure.git",
-    "directory": "terminal/packages/bloom-portfolio-management"
-  },
-  "files": [
-    "index.js",
-    "cli.js",
-    "example.json"
-  ]
+    "url": "git+https://github.com/Samapth-003/bloom-portfolio-management.git"
+  }
 }
