@@ -1,5 +1,5 @@
 /* Keeps the page usable without a connection. The network comes first, so updates arrive at once. */
-const CACHE = "bloom-portfolio-management-2.0.2";
+const CACHE = "bloom-portfolio-management-2.0.3";
 const FILES = ["index.html","app.webmanifest","icon.svg","shared/bloom-core.js","shared/bloom-ui.js","shared/bloom-ui.css","src/charges.js","src/index.js","src/kit.css","src/kit.js","src/lib.js","src/page.js","src/rules.js","src/sample.json"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("bloom-portfolio-management-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
